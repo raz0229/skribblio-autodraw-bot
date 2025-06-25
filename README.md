@@ -3,9 +3,8 @@ This project is a reimplementation of the same idea that we did in Python but no
 ## Group Members
 **Abdullah Zafar _(L1F23BSAI0054)_**
 Abdul-Rehman (L1F23BSAI0050)
-Talha Abid (L1F23BSAI0058)
 
-Submitted to: _**M Umar**_
+Submitted to: _**Mam Iqra Tariq**_
 
 ## Code:
 All the code for this project can be found on:
