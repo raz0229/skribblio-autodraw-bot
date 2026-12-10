@@ -1,4 +1,3 @@
-```markdown created by ChatGPT```
 # Skribbl.io AutoDraw Bot
 
 This project is an autodraw bot that can draw anything based on a text prompt, specifically designed to play with Skribbl.io (an online word drawing guessing game). The bot uses Google Custom Search to find images based on your prompt, processes these images, and then draws them on Skribbl.io.
@@ -10,7 +9,7 @@ This project is an autodraw bot that can draw anything based on a text prompt, s
 ├── palette/
 │   ├── color_palette.png
 │   ├── palette.json
-├── .env
+├── .env.example
 ├── input.png
 ├── main.py
 ├── requirements.txt
@@ -19,7 +18,7 @@ This project is an autodraw bot that can draw anything based on a text prompt, s
 
 - **palette/color_palette.png**: The image of the color palette used by Skribbl.io.
 - **palette/palette.json**: The JSON file containing color palette data.
-- **.env**: Environment file containing the Google Custom Search API key.
+- **.env.example**: Copy this to `.env` and set the Google Custom Search API key there.
 - **input.png**: Placeholder for the input image.
 - **main.py**: Main script containing the core logic.
 - **requirements.txt**: List of required packages.
@@ -52,10 +51,10 @@ source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
 pip install -r requirements.txt
 ```
 
-4. Create a `.env` file in the project root directory and add your Google Custom Search API key:
+4. Copy `.env.example` to `.env` and set your Google Custom Search API key:
 
 ```
-GOOGLE_CUSTOM_SEARCH_DEVELOPER_KEY=your_api_key_here
+GOOGLE_CUSTOM_SEARCH_DEVELOPER_KEY=
 ```
 
 ## Usage
