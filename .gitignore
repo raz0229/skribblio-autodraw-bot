@@ -1,3 +1,4 @@
 __pycache__/
 palette/color_palette_old.png
 palette/palette_old.json
+.env
