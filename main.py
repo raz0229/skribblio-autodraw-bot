@@ -12,6 +12,13 @@ import os
 
 # Import ScreenCapture class from screen_capture.py
 from screen_capture import ScreenCapture
+from image_prep import (
+    black_pixel_for,
+    closest_color,
+    first_image_link,
+    require_palette_box,
+    scale_image,
+)
 
 # Load environment variables from .env file
 load_dotenv()
@@ -27,21 +34,10 @@ def select_area():
     return [capture.start_x, capture.start_y]
 
 
-def scale_image(input_image_path, size):
-    with Image.open(input_image_path) as image:
-        scaled_image = image.resize(size, Image.LANCZOS)
-        print(f"Image scaled to {size}")
-        return scaled_image
-
-
 def convert_to_custom_colors(image, custom_colors):
     image = image.convert("RGB")
     image_array = np.array(image)
     pixels = image_array.reshape(-1, 3)
-    
-    def closest_color(pixel, custom_colors):
-        distances = np.sqrt(np.sum((custom_colors - pixel) ** 2, axis=1))
-        return custom_colors[np.argmin(distances)]
     
     custom_colors = np.array(custom_colors)
     new_pixels = np.array([closest_color(pixel, custom_colors) for pixel in pixels])
@@ -52,7 +48,9 @@ def convert_to_custom_colors(image, custom_colors):
 
 
 def select_color_from_palette(palette, color, timeout=5, bias=12):
-    color_palette = pyautogui.locateOnScreen(palette["name"], minSearchTime=timeout)
+    color_palette = require_palette_box(
+        pyautogui.locateOnScreen(palette["name"], minSearchTime=timeout)
+    )
 
     for cell in palette["data"]:
         if cell['r'] == color[0] and cell['g'] == color[1] and cell['b'] == color[2]:
@@ -95,7 +93,8 @@ def download_image(search_term, output_path):
             safe='high'
             ).execute()
 
-        response = requests.get(res['items'][0]['link'])
+        link = first_image_link(res)
+        response = requests.get(link)
         response.raise_for_status()
 
         image = Image.open(BytesIO(response.content))
@@ -116,11 +115,8 @@ def split_colors(color_palette, image, start_x, start_y, brush_size, bias):
     sorted_indices = np.argsort(counts)
     sorted_colors = unique_colors[sorted_indices]
     
-    if image_array.shape[2] == 4:
-        black_pixel = [0, 0, 0, 255]
-    else:
-        black_pixel = [0, 0, 0]
-        
+    black_pixel = black_pixel_for(sorted_colors.shape[1])
+
     black_index = np.where((sorted_colors == black_pixel).all(axis=1))[0]
     
     if black_index.size > 0:
